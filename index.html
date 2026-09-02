@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple, beautiful pickleball scoring system." />
+  <meta name="theme-color" content="#f3f0e9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Rally Score | Pickleball</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-label="Pikol Ball SA Division introduction">
+    <div class="intro-screen__content">
+      <button class="intro-screen__logo-button" id="enter-system-button" type="button" aria-label="Open Rally Score">
+        <img class="intro-screen__logo" src="pikol logo.jpg" alt="Pikol Ball SA Division team logo" />
+      </button>
+    </div>
+  </section>
+
+  <section class="points-modal" id="points-modal" role="dialog" aria-modal="true" aria-label="Select scoring system" hidden>
+    <div class="points-modal__content">
+      <h2 class="points-modal__title">Select Scoring System</h2>
+      <div class="points-modal__buttons">
+        <button class="points-modal__button points-modal__button--11" id="points-11-button" type="button" aria-label="Choose 11 points system">
+          <span class="points-modal__number">11</span>
+          <span class="points-modal__label">Points System</span>
+        </button>
+        <button class="points-modal__button points-modal__button--15" id="points-15-button" type="button" aria-label="Choose 15 points system">
+          <span class="points-modal__number">15</span>
+          <span class="points-modal__label">Points System</span>
+        </button>
+        <button class="points-modal__button points-modal__button--21" id="points-21-button" type="button" aria-label="Choose 21 points system">
+          <span class="points-modal__number">21</span>
+          <span class="points-modal__label">Points System</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <main class="app-shell" inert>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Rally Score home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Rally <strong>Score</strong></span>
+      </a>
+      <div class="match-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="match-status">Match in progress</span>
+        <span class="meta-divider"></span>
+        <span>Best of 3</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="history-link" href="history.html" aria-label="Game history" title="Game history"><img src="history icon.png" alt="History" class="icon-image" /></a>
+        <button class="reset-button" id="reset-button" type="button" aria-label="Reset match" title="Reset match"><img src="reset icon.png" alt="Reset" class="icon-image" /></button>
+      </div>
+    </header>
+
+    <section class="scoreboard" aria-labelledby="page-title">
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Division Court</p>
+          <h1 id="page-title">PIKOL BALL SA DIVISION</h1>
+        </div>
+      </div>
+
+      <div class="score-grid">
+        <article class="team-card team-card--coral" data-team="a">
+          <div class="team-card__topline">
+            <span class="team-tag">Team A</span>
+            <span class="serve-badge" data-serve="a"><span class="serve-icon">●</span> Serving</span>
+          </div>
+          <label class="team-name-label" for="team-a-name">Team name</label>
+          <input class="team-name" id="team-a-name" value="Kitchen Crew" maxlength="22" aria-label="Team A name" />
+          <div class="score-row">
+            <output class="score" id="score-a" aria-live="polite">0</output>
+            <div class="score-controls" aria-label="Team A score controls">
+              <button class="score-button score-button--minus" data-action="decrement" data-team="a" type="button" aria-label="Decrease Team A score">−</button>
+              <button class="score-button" data-action="increment" data-team="a" type="button" aria-label="Increase Team A score">+</button>
+            </div>
+          </div>
+          <div class="team-card__footer"><span>Side 1</span><span id="sets-a">0 sets</span></div>
+        </article>
+
+        <div class="versus">
+          <span class="versus-line"></span>
+          <div class="server-selector" aria-label="Choose serving team" hidden>
+            <span class="server-selector__label">Current server</span>
+            <div class="server-selector__buttons">
+              <button class="server-button server-button--active" data-server="a" type="button" aria-label="Set Server 1 as current server" aria-pressed="true">Server 1</button>
+              <button class="server-button" data-server="b" type="button" aria-label="Set Server 2 as current server" aria-pressed="false">Server 2</button>
+            </div>
+          </div>
+          <span>VS</span>
+          <span class="versus-line"></span>
+        </div>
+
+        <article class="team-card team-card--mint" data-team="b">
+          <div class="team-card__topline">
+            <span class="team-tag">Team B</span>
+            <span class="serve-badge serve-badge--inactive" data-serve="b"><span class="serve-icon">●</span> Receiving</span>
+          </div>
+          <label class="team-name-label" for="team-b-name">Team name</label>
+          <input class="team-name" id="team-b-name" value="Baseline Bandits" maxlength="22" aria-label="Team B name" />
+          <div class="score-row">
+            <output class="score" id="score-b" aria-live="polite">0</output>
+            <div class="score-controls" aria-label="Team B score controls">
+              <button class="score-button score-button--minus" data-action="decrement" data-team="b" type="button" aria-label="Decrease Team B score">−</button>
+              <button class="score-button" data-action="increment" data-team="b" type="button" aria-label="Increase Team B score">+</button>
+            </div>
+          </div>
+          <div class="team-card__footer"><span>Side 2</span><span id="sets-b">0 sets</span></div>
+        </article>
+      </div>
+
+      <div class="score-info">
+        <div class="score-rule"><span class="rule-icon">i</span><span>First to 15 points wins</span></div>
+        <div class="rally-count"><span>Rally count</span><strong id="rally-count">0</strong></div>
+      </div>
+
+      <div class="tiebreak-option" id="tiebreak-option" role="status" aria-live="polite" hidden>
+        <span><strong>14–14</strong> — continue with a 2-point game.</span>
+        <button id="tiebreak-button" type="button">Slide Score</button>
+      </div>
+
+      <div class="court-notice" id="court-notice" role="status" aria-live="polite" hidden>
+        <strong>CHANGE COURT</strong>
+        <span>A team reached 8 points.</span>
+      </div>
+
+      <div class="court-notice winner-notice" id="winner-notice" role="status" aria-live="assertive" hidden>
+        <strong>WINNER</strong>
+        <span id="winner-notice-text"></span>
+        <button id="save-record-button" class="save-record-button" type="button">Save game record</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Pickleball scoring, made clear.</span>
+      <span class="keyboard-note"><kbd>↑</kbd><kbd>↓</kbd> select score <span class="footer-divider"></span> <kbd>R</kbd> reset</span>
+    </footer>
+  </main>
+</body>
+</html>
